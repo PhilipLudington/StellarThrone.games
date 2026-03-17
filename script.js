@@ -1,5 +1,5 @@
-// Post Haven RSS feed URL - Update this with your actual feed URL
-const POST_HAVEN_FEED_URL = 'https://blog.mrphilgames.com/posts.atom';
+const FEED_URL = 'https://mrphilgames.com/feed.xml';
+const TAG_FILTER = 'stellar-throne';
 
 // Function to fetch and display posts
 async function loadPostHavenFeed() {
@@ -20,7 +20,7 @@ async function loadPostHavenFeed() {
         // Try each proxy until one works
         for (const proxyFunc of corsProxies) {
             try {
-                const proxyUrl = proxyFunc(POST_HAVEN_FEED_URL);
+                const proxyUrl = proxyFunc(FEED_URL);
                 console.log('Trying proxy:', proxyUrl);
                 response = await fetch(proxyUrl);
                 
@@ -70,38 +70,38 @@ async function loadPostHavenFeed() {
         // Clear loading message
         feedContainer.innerHTML = '';
         
-        // Process each post
-        items.forEach((item, index) => {
-            if (index < 10) { // Limit to 10 most recent posts
-                // Handle both Atom and RSS formats
-                const title = item.querySelector('title')?.textContent || 'Untitled';
-                
-                // For Atom feeds, link is an attribute
-                let link = item.querySelector('link')?.getAttribute('href') || 
-                          item.querySelector('link')?.textContent || '#';
-                
-                // Atom uses 'summary' or 'content', RSS uses 'description'
-                const description = item.querySelector('summary')?.textContent || 
-                                  item.querySelector('content')?.textContent ||
-                                  item.querySelector('description')?.textContent || '';
-                
-                // Atom uses 'updated' or 'published', RSS uses 'pubDate'
-                const pubDate = item.querySelector('updated')?.textContent || 
-                               item.querySelector('published')?.textContent ||
-                               item.querySelector('pubDate')?.textContent || '';
-                
-                // Create post card
-                const postCard = createPostCard(title, link, description, pubDate);
-                feedContainer.appendChild(postCard);
-            }
+        // Filter to posts tagged with stellar-throne, then show up to 10
+        const filtered = Array.from(items).filter(item => {
+            const categories = item.querySelectorAll('category');
+            return Array.from(categories).some(
+                cat => (cat.textContent || '').toLowerCase() === TAG_FILTER
+            );
+        });
+
+        // Process each matching post
+        filtered.slice(0, 10).forEach(item => {
+            const title = item.querySelector('title')?.textContent || 'Untitled';
+
+            let link = item.querySelector('link')?.getAttribute('href') ||
+                      item.querySelector('link')?.textContent || '#';
+
+            const description = item.querySelector('summary')?.textContent ||
+                              item.querySelector('content')?.textContent ||
+                              item.querySelector('description')?.textContent || '';
+
+            const pubDate = item.querySelector('updated')?.textContent ||
+                           item.querySelector('published')?.textContent ||
+                           item.querySelector('pubDate')?.textContent || '';
+
+            const postCard = createPostCard(title, link, description, pubDate);
+            feedContainer.appendChild(postCard);
         });
         
     } catch (error) {
         console.error('Error loading feed:', error);
         feedContainer.innerHTML = `
             <div class="error">
-                <p>Unable to load posts. Please check your Post Haven feed URL.</p>
-                <p style="font-size: 0.9rem; margin-top: 10px;">Make sure to update the POST_HAVEN_FEED_URL in script.js</p>
+                <p>Unable to load posts at this time.</p>
             </div>
         `;
     }
@@ -157,12 +157,12 @@ function escapeHtml(text) {
 }
 
 // Alternative method using native fetch without CORS proxy
-// This will only work if the Post Haven feed supports CORS
+// This will only work if the feed supports CORS
 async function loadPostHavenFeedDirect() {
     const feedContainer = document.getElementById('post-haven-feed');
     
     try {
-        const response = await fetch(POST_HAVEN_FEED_URL);
+        const response = await fetch(FEED_URL);
         const text = await response.text();
         
         // Parse the feed
@@ -184,22 +184,27 @@ async function loadPostHavenFeedDirect() {
         // Clear loading message
         feedContainer.innerHTML = '';
         
-        // Process each post (same as proxy method)
-        items.forEach((item, index) => {
-            if (index < 10) {
-                const title = item.querySelector('title')?.textContent || 'Untitled';
-                let link = item.querySelector('link')?.getAttribute('href') || 
-                          item.querySelector('link')?.textContent || '#';
-                const description = item.querySelector('summary')?.textContent || 
-                                  item.querySelector('content')?.textContent ||
-                                  item.querySelector('description')?.textContent || '';
-                const pubDate = item.querySelector('updated')?.textContent || 
-                               item.querySelector('published')?.textContent ||
-                               item.querySelector('pubDate')?.textContent || '';
-                
-                const postCard = createPostCard(title, link, description, pubDate);
-                feedContainer.appendChild(postCard);
-            }
+        // Filter to posts tagged with stellar-throne, then show up to 10
+        const filtered = Array.from(items).filter(item => {
+            const categories = item.querySelectorAll('category');
+            return Array.from(categories).some(
+                cat => (cat.textContent || '').toLowerCase() === TAG_FILTER
+            );
+        });
+
+        filtered.slice(0, 10).forEach(item => {
+            const title = item.querySelector('title')?.textContent || 'Untitled';
+            let link = item.querySelector('link')?.getAttribute('href') ||
+                      item.querySelector('link')?.textContent || '#';
+            const description = item.querySelector('summary')?.textContent ||
+                              item.querySelector('content')?.textContent ||
+                              item.querySelector('description')?.textContent || '';
+            const pubDate = item.querySelector('updated')?.textContent ||
+                           item.querySelector('published')?.textContent ||
+                           item.querySelector('pubDate')?.textContent || '';
+
+            const postCard = createPostCard(title, link, description, pubDate);
+            feedContainer.appendChild(postCard);
         });
         
     } catch (error) {
