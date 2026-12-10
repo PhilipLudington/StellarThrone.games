@@ -148,6 +148,36 @@ main {
     font-size: 1.1rem;
 }
 
+.error .error-link {
+    margin-top: 10px;
+    color: #9ca3af;
+}
+
+.empty-state {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6b7280;
+    padding: 40px;
+}
+
+.loading,
+.error,
+.empty-state {
+    grid-column: 1 / -1;
+}
+
+.error a,
+.empty-state a {
+    color: #00bcd4;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.error a:hover,
+.empty-state a:hover {
+    color: #00acc1;
+}
+
 footer {
     text-align: center;
     padding: 30px 0;

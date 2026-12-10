@@ -8,7 +8,7 @@ Current status: Phase 1 in progress.
 
 **Blocks when:** a visitor to www.stellarthrone.games would see it — a broken page, asset or Latest Posts box.
 
-- [ ] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
+- [x] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
       (2026-12-09): *"let's restrict what is displayed to Stellar Throne on
       StellarThrone.games"*; the box stays. `script.js` already filters entries by the
       `stellar-throne` category (a17da46). Still to do: (1) fetch
@@ -29,6 +29,7 @@ Current status: Phase 1 in progress.
       Empty state: grey calm text "No Stellar Throne posts yet. Read the dev blog at mrphilgames.com/blog", the link opening in a new tab like the post cards (Philip, 2026-12-10)
       Feed cannot be loaded: keep the red "Unable to load posts at this time." and add the same mrphilgames.com/blog link under it (Philip, 2026-12-10)
       Reviewed: 2026-12-10 3b552570 (gaps 5, Philip 2)
+      (completed 2026-12-10)
 
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
@@ -108,7 +109,6 @@ Current status: Phase 1 in progress.
 |------|--------|------------|------------|
 | DNS propagation delay | Site unreachable for up to 48h | Medium | Lower TTL before switching; keep GitHub Pages active until Vercel DNS is confirmed |
 | Git LFS assets not served by Vercel | Broken images | Low | LFS is only used for design source files (.psd, .ai); PNGs are not LFS-tracked |
-| CORS proxy issues on Vercel | RSS feed fails to load | Low | CORS proxies are external services, not tied to hosting; no change expected |
 
 ## Timeline
 - Phase 0 → Phase 1: Start domain config only after verifying the preview deploy works.
