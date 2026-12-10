@@ -100,6 +100,10 @@ Current status: Phase 1 in progress.
       Reviewed: 2026-12-10 36ba7521 (gaps 5, Philip 0)
       (completed 2026-12-10: dropped `*.svg`, `*.jpg`, `*.jpeg`, `*.gif`; `*.psd` and `*.ai` stay in LFS)
 - [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
+      In git, nothing is left: origin has only `main` (no `gh-pages`), no commit ever held a `.github/` folder or `.nojekyll`, and `CNAME` was deleted in 2ab0092 (code: `git ls-remote origin`, `git log --all -- .github .nojekyll CNAME`, 2026-12-10)
+      On GitHub, two leftovers remain: the `github-pages` environment (17 deployment records, beside Vercel's `Preview` and `Production`) and the built-in `pages-build-deployment` workflow, listed `active` with 4 runs; `has_pages` reads false and the Pages endpoint answers 404 (code: `gh api repos/PhilipLudington/StellarThrone.games/{environments,actions/workflows,pages}`, 2026-12-10)
+      The completion note lists every place checked (remote branches, `.github/`, `CNAME`, `.nojekyll`, `has_pages`, environments, Actions workflows) and what was found or removed (builder's choice)
+      Verified by: `git ls-remote origin` lists no `gh-pages`, `gh api .../pages` answers 404, and `gh api .../environments` and `.../actions/workflows` show only what Philip's answers keep — answer key: GitHub's own records of the repo, which this item does not write (rule: plan-format.md § Verified by)
 - [ ] Confirm the site still works after cleanup
 
 ### Testing Strategy
