@@ -6,7 +6,7 @@ Current status: Phase 1 in progress.
 
 ## Next Up
 
-**Blocks when:** Philip asked for it.
+**Blocks when:** a visitor to www.stellarthrone.games would see it — a broken page, asset or Latest Posts box.
 
 - [ ] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
       (2026-12-09): *"let's restrict what is displayed to Stellar Throne on
@@ -20,7 +20,7 @@ Current status: Phase 1 in progress.
       MrPhilGames.com for a per-tag feed (`/tags/stellar-throne/feed.xml`). Any new page
       copy keeps the traditional-full-4X positioning with no time or match-length claims.
       (mail from MrPhilGames.com, 2026-12-09: `stellarthrone-site-feed-and-positioning`,
-      `stellarthrone-feed-only-stellar-throne`)
+      `stellarthrone-feed-only-stellar-throne`) (Philip, 2026-12-09)
 
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
