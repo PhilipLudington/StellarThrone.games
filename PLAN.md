@@ -11,13 +11,15 @@ Current status: Phase 1 in progress.
 - [ ] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
       (2026-12-09): *"let's restrict what is displayed to Stellar Throne on
       StellarThrone.games"*; the box stays. `script.js` already filters entries by the
-      `stellar-throne` category (a17da46). Still to do: (1) `FEED_URL` →
-      `https://www.mrphilgames.com/feed.xml` (the bare domain answers 301 to www);
+      `stellar-throne` category (a17da46). Still to do: (1) fetch
+      `https://www.mrphilgames.com/feed.xml` directly and delete the three CORS proxies:
+      the feed sends `access-control-allow-origin: *`, and every proxy fails today
+      (corsproxy.io 403, allorigins times out, cors-anywhere 303), so the box always shows
+      "Unable to load posts" (curl, 2026-12-10); the bare domain answers 301 to www;
       (2) when no entry carries the tag, show a link to https://www.mrphilgames.com/blog
-      in the box instead of the blank list left today (0 posts are tagged until
-      MrPhilGames.com's Phase 2 tagging task lands); (3) check how many entries the feed
-      carries; if it is only the newest N, older Stellar Throne posts never show, so mail
-      MrPhilGames.com for a per-tag feed (`/tags/stellar-throne/feed.xml`). Any new page
+      in the box instead of the blank list left today. The feed is RSS 2.0 with the whole
+      archive (246 items, 45 tagged `stellar-throne`, curl 2026-12-10), so no per-tag feed
+      is needed. Any new page
       copy keeps the traditional-full-4X positioning with no time or match-length claims.
       (mail from MrPhilGames.com, 2026-12-09: `stellarthrone-site-feed-and-positioning`,
       `stellarthrone-feed-only-stellar-throne`) (Philip, 2026-12-09)
