@@ -4,6 +4,26 @@
 Migrate the static StellarThrone.games website from GitHub Pages to Vercel. The site is a zero-build static HTML/CSS/JS site with a custom domain (`www.stellarthrone.games`). Reference: current deployment uses GitHub Pages with a CNAME file.
 Current status: Phase 1 in progress.
 
+## Next Up
+
+**Blocks when:** a visitor to www.stellarthrone.games would see it — a broken page, asset or Latest Posts box.
+
+- [ ] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
+      (2026-12-09): *"let's restrict what is displayed to Stellar Throne on
+      StellarThrone.games"*; the box stays. `script.js` already filters entries by the
+      `stellar-throne` category (a17da46). Still to do: (1) fetch
+      `https://www.mrphilgames.com/feed.xml` directly and delete the three CORS proxies:
+      the feed sends `access-control-allow-origin: *`, and every proxy fails today
+      (corsproxy.io 403, allorigins times out, cors-anywhere 303), so the box always shows
+      "Unable to load posts" (curl, 2026-12-10); the bare domain answers 301 to www;
+      (2) when no entry carries the tag, show a link to https://www.mrphilgames.com/blog
+      in the box instead of the blank list left today. The feed is RSS 2.0 with the whole
+      archive (246 items, 45 tagged `stellar-throne`, curl 2026-12-10), so no per-tag feed
+      is needed. Any new page
+      copy keeps the traditional-full-4X positioning with no time or match-length claims.
+      (mail from MrPhilGames.com, 2026-12-09: `stellarthrone-site-feed-and-positioning`,
+      `stellarthrone-feed-only-stellar-throne`) (Philip, 2026-12-09)
+
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
 
@@ -65,6 +85,7 @@ Current status: Phase 1 in progress.
 
 ### Tasks
 - [ ] Disable GitHub Pages in repo Settings → Pages
+      waits: WAITING.md
 - [ ] Remove or update `.gitattributes` LFS tracking if Vercel has issues with LFS-tracked files
 - [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
 - [ ] Confirm the site still works after cleanup
