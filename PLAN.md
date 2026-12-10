@@ -92,6 +92,7 @@ Current status: Phase 1 in progress.
 
 ### Tasks
 - [ ] Disable GitHub Pages in repo Settings → Pages
+      waits: WAITING.md
 - [ ] Remove or update `.gitattributes` LFS tracking if Vercel has issues with LFS-tracked files
 - [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
 - [ ] Confirm the site still works after cleanup
