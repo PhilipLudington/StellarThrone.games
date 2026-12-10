@@ -99,7 +99,15 @@ Current status: Phase 1 in progress.
       Verified by: `git check-attr filter` reports `lfs` for `a.psd` and `a.ai` and `unspecified` for `a.svg`, `a.jpg`, `a.jpeg`, `a.gif` and `a.png`, and `git lfs ls-files` stays empty — answer key: the Risk Register row "LFS is only used for design source files (.psd, .ai)", which this item does not change (rule: plan-format.md § Verified by)
       Reviewed: 2026-12-10 36ba7521 (gaps 5, Philip 0)
       (completed 2026-12-10: dropped `*.svg`, `*.jpg`, `*.jpeg`, `*.gif`; `*.psd` and `*.ai` stay in LFS)
-- [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
+- [x] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
+      In git, nothing is left: origin has only `main` (no `gh-pages`), no commit ever held a `.github/` folder or `.nojekyll`, and `CNAME` was deleted in 2ab0092 (code: `git ls-remote origin`, `git log --all -- .github .nojekyll CNAME`, 2026-12-10)
+      On GitHub, two leftovers remain: the `github-pages` environment (17 deployment records, beside Vercel's `Preview` and `Production`) and the built-in `pages-build-deployment` workflow, listed `active` with 4 runs; `has_pages` reads false and the Pages endpoint answers 404 (code: `gh api repos/PhilipLudington/StellarThrone.games/{environments,actions/workflows,pages}`, 2026-12-10)
+      The completion note lists every place checked (remote branches, `.github/`, `CNAME`, `.nojekyll`, `has_pages`, environments, Actions workflows) and what was found or removed (builder's choice)
+      Delete the `github-pages` environment and its deployment records; Vercel's `Preview` and `Production` are left alone (Philip, 2026-12-10)
+      Delete the 4 run records of GitHub's built-in "pages build and deployment" workflow, which removes it from the Actions list (Philip, 2026-12-10)
+      Verified by: `git ls-remote origin` lists no `gh-pages`, `gh api .../pages` answers 404, and `gh api .../environments` and `.../actions/workflows` show only what Philip's answers keep — answer key: GitHub's own records of the repo, which this item does not write (rule: plan-format.md § Verified by)
+      Reviewed: 2026-12-10 3255d6c4 (gaps 5, Philip 3)
+      (completed 2026-12-10: checked remote branches (only `main`), `.github/`, `CNAME` and `.nojekyll` (none in any commit), `has_pages` (false; Pages endpoint 404); removed the `github-pages` environment with its 17 deployment records and the 4 runs of `pages-build-deployment`, which leaves no workflow listed; `Preview` and `Production` remain)
 - [ ] Confirm the site still works after cleanup
 
 ### Testing Strategy
