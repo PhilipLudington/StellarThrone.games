@@ -2,7 +2,7 @@
 
 ## Overview
 Migrate the static StellarThrone.games website from GitHub Pages to Vercel. The site is a zero-build static HTML/CSS/JS site with a custom domain (`www.stellarthrone.games`). Reference: current deployment uses GitHub Pages with a CNAME file.
-Current status: Phase 1 in progress.
+Current status: Complete (2026-12-10).
 
 ## Next Up
 
@@ -54,7 +54,8 @@ Current status: Phase 1 in progress.
 
 ---
 
-## Phase 1: Custom Domain Configuration
+## Phase 1: Custom Domain Configuration ✅
+**Status:** Complete (2026-12-10; tasks done 2026-03-16, the apex redirect confirmed 2026-12-10)
 
 **Goal:** Point `www.stellarthrone.games` to Vercel and confirm HTTPS works.
 **Estimated Effort:** 1 hour (plus up to 48h for DNS propagation)
@@ -80,7 +81,8 @@ Current status: Phase 1 in progress.
 
 ---
 
-## Phase 2: Cleanup & Disable GitHub Pages
+## Phase 2: Cleanup & Disable GitHub Pages ✅
+**Status:** Complete (2026-12-10)
 
 **Goal:** Remove old GitHub Pages deployment so there's no conflicting hosting.
 **Estimated Effort:** 15 minutes
@@ -108,7 +110,16 @@ Current status: Phase 1 in progress.
       Verified by: `git ls-remote origin` lists no `gh-pages`, `gh api .../pages` answers 404, and `gh api .../environments` and `.../actions/workflows` show only what Philip's answers keep — answer key: GitHub's own records of the repo, which this item does not write (rule: plan-format.md § Verified by)
       Reviewed: 2026-12-10 3255d6c4 (gaps 5, Philip 3)
       (completed 2026-12-10: checked remote branches (only `main`), `.github/`, `CNAME` and `.nojekyll` (none in any commit), `has_pages` (false; Pages endpoint 404); removed the `github-pages` environment with its 17 deployment records and the 4 runs of `pages-build-deployment`, which leaves no workflow listed; `Preview` and `Production` remain)
-- [ ] Confirm the site still works after cleanup
+- [x] Confirm the site still works after cleanup
+      "Serves correctly" means Phase 1's checks still hold: `https://www.stellarthrone.games` answers 200 with Vercel headers and a valid certificate, and `https://stellarthrone.games` redirects to `www` (rule: PLAN.md § Phase 1 Testing Strategy)
+      The Pages URL checked is GitHub's project-site address `https://philipludington.github.io/StellarThrone.games/`; the old apex IP is not a Pages URL (builder's choice)
+      Every file `index.html` loads is checked, `styles.css` and `script.js` beside the logo and three favicons, and each image must be its real bytes (PNG or ICO signature and type), never a Git LFS pointer stub, the failure Pages once showed for the logo (code: index.html; rule: PLAN.md § Risk Register) (builder's choice)
+      The Latest Posts feed is checked as Phase 0 checked it: `https://www.mrphilgames.com/feed.xml` answers 200 with `access-control-allow-origin: *` and holds at least one `stellar-throne` item, which `script.js` renders (rule: PLAN.md § Phase 0 Testing Strategy; code: script.js) (builder's choice)
+      A failed check is not fixed here: it goes to `## Next Up` under its "Blocks when", and this item stays unchecked until that line is done (rule: PLAN.md § Next Up "Blocks when"; global CLAUDE.md § Found issues)
+      The completion note lists each URL checked and what it answered, and Phase 2's heading and the Overview's status line are marked complete when this, its last task, is checked (builder's choice)
+      Verified by: each check above answers as Phase 2's Testing Strategy, Phase 1's and Phase 0's say — answer key: those Testing Strategy lines and the live responses of Vercel, GitHub and the feed host, none of which this item writes (rule: plan-format.md § Verified by)
+      Reviewed: 2026-12-10 8b57a5b8 (gaps 7, Philip 0)
+      (completed 2026-12-10: `https://www.stellarthrone.games` 200, `server: Vercel`, certificate verified; `https://stellarthrone.games` 307 to `https://www.stellarthrone.games/`, certificate verified; `https://philipludington.github.io/StellarThrone.games/` 404; `index.html`, `styles.css`, `script.js`, the logo and the three favicons all 200 and byte-identical to `main`, the images real PNG and ICO files; `https://www.mrphilgames.com/feed.xml` 200 with `access-control-allow-origin: *`, 246 items, `stellar-throne` entries present; no check failed)
 
 ### Testing Strategy
 - GitHub Pages URL returns 404.
