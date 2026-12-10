@@ -92,7 +92,13 @@ Current status: Phase 1 in progress.
 
 ### Tasks
 - [x] Disable GitHub Pages, by `gh api -X DELETE repos/PhilipLudington/StellarThrone.games/pages` (departed: run by a session at Philip's word, not in Settings; the Pages URL already answered 404) (completed 2026-12-10)
-- [ ] Remove or update `.gitattributes` LFS tracking if Vercel has issues with LFS-tracked files
+- [x] Remove or update `.gitattributes` LFS tracking if Vercel has issues with LFS-tracked files
+      No file is in LFS today (`git lfs ls-files` empty), but `*.svg`, `*.jpg`, `*.jpeg` and `*.gif` are still tracked, so a web image added later would be served as a broken pointer file, as the PNG logo was on Pages (code: fbd49e6)
+      End state: keep `*.psd` and `*.ai` (design files the site never serves) and drop the four web image patterns, which makes the Risk Register's "LFS is only used for design source files (.psd, .ai)" true (rule: PLAN.md § Risk Register)
+      The Risk Register row stays as written, since it matches the end state; the completion note records what was dropped (builder's choice)
+      Verified by: `git check-attr filter` reports `lfs` for `a.psd` and `a.ai` and `unspecified` for `a.svg`, `a.jpg`, `a.jpeg`, `a.gif` and `a.png`, and `git lfs ls-files` stays empty — answer key: the Risk Register row "LFS is only used for design source files (.psd, .ai)", which this item does not change (rule: plan-format.md § Verified by)
+      Reviewed: 2026-12-10 36ba7521 (gaps 5, Philip 0)
+      (completed 2026-12-10: dropped `*.svg`, `*.jpg`, `*.jpeg`, `*.gif`; `*.psd` and `*.ai` stay in LFS)
 - [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
 - [ ] Confirm the site still works after cleanup
 
