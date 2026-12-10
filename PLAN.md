@@ -4,6 +4,24 @@
 Migrate the static StellarThrone.games website from GitHub Pages to Vercel. The site is a zero-build static HTML/CSS/JS site with a custom domain (`www.stellarthrone.games`). Reference: current deployment uses GitHub Pages with a CNAME file.
 Current status: Phase 1 in progress.
 
+## Next Up
+
+**Blocks when:** Philip asked for it.
+
+- [ ] Latest Posts shows only Stellar Throne posts, with an empty state — Philip
+      (2026-12-09): *"let's restrict what is displayed to Stellar Throne on
+      StellarThrone.games"*; the box stays. `script.js` already filters entries by the
+      `stellar-throne` category (a17da46). Still to do: (1) `FEED_URL` →
+      `https://www.mrphilgames.com/feed.xml` (the bare domain answers 301 to www);
+      (2) when no entry carries the tag, show a link to https://www.mrphilgames.com/blog
+      in the box instead of the blank list left today (0 posts are tagged until
+      MrPhilGames.com's Phase 2 tagging task lands); (3) check how many entries the feed
+      carries; if it is only the newest N, older Stellar Throne posts never show, so mail
+      MrPhilGames.com for a per-tag feed (`/tags/stellar-throne/feed.xml`). Any new page
+      copy keeps the traditional-full-4X positioning with no time or match-length claims.
+      (mail from MrPhilGames.com, 2026-12-09: `stellarthrone-site-feed-and-positioning`,
+      `stellarthrone-feed-only-stellar-throne`)
+
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
 
