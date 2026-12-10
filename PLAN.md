@@ -26,6 +26,9 @@ Current status: Phase 1 in progress.
       A feed with no `<item>` at all also has no tagged entry, so it shows the same `/blog` empty state, replacing "No posts found in the feed." (rule: this item's own "when no entry carries the tag")
       One loader survives, `loadPostHavenFeed()`, fetching the www URL directly; `loadPostHavenFeedDirect()` and the PLAN.md Risk Register row "CORS proxy issues" are deleted (builder's choice)
       Verified by: loading www.stellarthrone.games shows the newest 10 `stellar-throne` posts of the live feed, newest first, and no untagged post — answer key: the live feed `https://www.mrphilgames.com/feed.xml`, which this repo does not write (rule: plan-format.md § Verified by)
+      Empty state: grey calm text "No Stellar Throne posts yet. Read the dev blog at mrphilgames.com/blog", the link opening in a new tab like the post cards (Philip, 2026-12-10)
+      Feed cannot be loaded: keep the red "Unable to load posts at this time." and add the same mrphilgames.com/blog link under it (Philip, 2026-12-10)
+      Reviewed: 2026-12-10 3b552570 (gaps 5, Philip 2)
 
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
