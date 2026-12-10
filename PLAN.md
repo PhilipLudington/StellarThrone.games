@@ -23,6 +23,9 @@ Current status: Phase 1 in progress.
       copy keeps the traditional-full-4X positioning with no time or match-length claims.
       (mail from MrPhilGames.com, 2026-12-09: `stellarthrone-site-feed-and-positioning`,
       `stellarthrone-feed-only-stellar-throne`) (Philip, 2026-12-09)
+      A feed with no `<item>` at all also has no tagged entry, so it shows the same `/blog` empty state, replacing "No posts found in the feed." (rule: this item's own "when no entry carries the tag")
+      One loader survives, `loadPostHavenFeed()`, fetching the www URL directly; `loadPostHavenFeedDirect()` and the PLAN.md Risk Register row "CORS proxy issues" are deleted (builder's choice)
+      Verified by: loading www.stellarthrone.games shows the newest 10 `stellar-throne` posts of the live feed, newest first, and no untagged post — answer key: the live feed `https://www.mrphilgames.com/feed.xml`, which this repo does not write (rule: plan-format.md § Verified by)
 
 ## Phase 0: Vercel Project Setup ✅
 **Status:** Complete (2026-03-16)
