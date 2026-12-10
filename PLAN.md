@@ -91,8 +91,7 @@ Current status: Phase 1 in progress.
 - Repo cleaned of GitHub Pages artifacts
 
 ### Tasks
-- [ ] Disable GitHub Pages in repo Settings → Pages
-      waits: WAITING.md
+- [x] Disable GitHub Pages, by `gh api -X DELETE repos/PhilipLudington/StellarThrone.games/pages` (departed: run by a session at Philip's word, not in Settings; the Pages URL already answered 404) (completed 2026-12-10)
 - [ ] Remove or update `.gitattributes` LFS tracking if Vercel has issues with LFS-tracked files
 - [ ] Verify no other GitHub Pages config remains (no `gh-pages` branch, no workflow files)
 - [ ] Confirm the site still works after cleanup
